@@ -1,0 +1,1048 @@
+<!-- AI Glossary - SharePoint Script Editor (HTML + CSS + JS) -->
+<div id="aiGlossary" class="gaia-glossary" dir="rtl" lang="he">
+  <style>
+    :root{
+      /* Template colors (matching screenshot vibe) */
+      --bg: #0f0f10;
+      --panel: #2a2b2d;
+      --panel2: #242527;
+      --stroke: rgba(255,255,255,0.08);
+
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+
+      --blueTop: #0a2f86;
+      --blueTop2: #0b4bb6;
+
+      --chip: #1f2022;
+      --chipStroke: rgba(255,255,255,0.10);
+
+      --shadow: 0 14px 40px rgba(0,0,0,0.45);
+      --shadow2: 0 10px 26px rgba(0,0,0,0.35);
+
+      --r: 18px;
+      --r2: 22px;
+
+      /* Level accents */
+      --lvl1: #20c997; /* green-ish */
+      --lvl2: #ffd166; /* amber */
+      --lvl3: #60a5fa; /* blue */
+    }
+
+    .gaia-glossary{
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      padding: 0;
+    }
+
+    .gaia-wrap{
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 14px 44px;
+    }
+
+    /* Top banner like template */
+    .gaia-top{
+      border-radius: var(--r2);
+      margin: 14px 0 18px;
+      padding: 18px 18px 16px;
+      background:
+        radial-gradient(900px 380px at 35% -20%, rgba(255,255,255,0.10), transparent 55%),
+        linear-gradient(90deg, var(--blueTop), var(--blueTop2));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    /* dotted pattern */
+    .gaia-top:before{
+      content:"";
+      position:absolute; inset:-20px;
+      background:
+        radial-gradient(circle at 10% 25%, rgba(255,255,255,0.65) 0 2px, transparent 3px) 0 0/28px 28px,
+        radial-gradient(circle at 70% 35%, rgba(255,255,255,0.45) 0 2px, transparent 3px) 0 0/36px 36px,
+        radial-gradient(circle at 40% 70%, rgba(255,255,255,0.35) 0 2px, transparent 3px) 0 0/44px 44px;
+      opacity: 0.55;
+      pointer-events:none;
+      filter: blur(0.2px);
+    }
+
+    .gaia-top > *{ position:relative; z-index:1; }
+
+    .gaia-title{
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: 0.2px;
+      font-weight: 800;
+    }
+
+    .gaia-sub{
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* Main shell cards */
+    .gaia-shell{
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--stroke);
+      border-radius: var(--r2);
+      box-shadow: var(--shadow2);
+      padding: 14px;
+    }
+
+    /* Controls row (like pills in template) */
+    .gaia-controls{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .gaia-btns{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .gaia-btn{
+      background: var(--chip);
+      border: 1px solid var(--chipStroke);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      user-select:none;
+    }
+
+    .gaia-btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,0.18);
+      background: #242528;
+    }
+
+    .gaia-btn.active{
+      border-color: rgba(255,255,255,0.26);
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+    }
+
+    .gaia-search{
+      position: relative;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      flex: 0 1 520px;
+      margin: 0 auto;
+    }
+
+    .gaia-search input{
+      width: min(520px, 100%);
+      background: linear-gradient(180deg, #f4f4f4, #dadada);
+      border: 1px solid rgba(0,0,0,0.7);
+      color: #111;
+      border-radius: 999px;
+      padding: 10px 44px 10px 16px;
+      font-size: 13px;
+      outline: none;
+      box-shadow:
+        0 10px 24px rgba(0,0,0,0.75),
+        inset 0 1px 0 rgba(255,255,255,0.7);
+      text-align: right;
+      transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+    }
+
+    .gaia-search input::placeholder{
+      color: rgba(0,0,0,0.55);
+    }
+
+    .gaia-search input:hover{
+      background: linear-gradient(180deg, #f9f9f9, #dfdfdf);
+      box-shadow:
+        0 12px 28px rgba(0,0,0,0.85),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    .gaia-search input:focus{
+      border-color: rgba(0,0,0,0.9);
+      box-shadow:
+        0 0 0 2px rgba(255,255,255,0.45),
+        0 12px 28px rgba(0,0,0,0.9),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    .gaia-searchIcon{
+      position:absolute;
+      top: 50%;
+      right: 8px;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fbfbfb, #d6d6d6);
+      border: 1px solid rgba(0,0,0,0.7);
+      box-shadow: 0 3px 7px rgba(0,0,0,0.6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+    }
+
+    .gaia-searchIcon::before{
+      content:"";
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 2px solid rgba(0,0,0,0.9);
+    }
+
+    .gaia-searchIcon::after{
+      content:"";
+      position:absolute;
+      width: 2px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.9);
+      transform: rotate(45deg);
+      transform-origin: top left;
+      bottom: 3px;
+      right: 13px;
+    }
+
+    .gaia-search:hover .gaia-searchIcon{
+      background: linear-gradient(180deg, #ffffff, #dfdfdf);
+      box-shadow: 0 4px 9px rgba(0,0,0,0.7);
+    }
+
+    /* Section headers */
+    .gaia-section{
+      margin-top: 0;
+    }
+
+    .gaia-sectionHeader{
+      display:none;
+    }
+
+    .gaia-h2{
+      display:none;
+    }
+
+    .gaia-badge{
+      display:none;
+      font-size: 12px;
+      color: rgba(255,255,255,0.72);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+
+    /* Cards grid */
+    .gaia-grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+
+    .gaia-card{
+      grid-column: span 6;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: var(--r);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.32);
+      padding: 14px 14px 12px;
+      position: relative;
+      overflow:hidden;
+      cursor: default;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .gaia-card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+      border-color: rgba(255,255,255,0.18);
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+    }
+
+    .gaia-card:before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(360px 140px at 18% 0%, oklch(54.114% 0.17924 256.985 / 0.12), transparent 60%),
+        radial-gradient(320px 140px at 86% 0%, rgba(255,255,255,0.06), transparent 60%);
+      opacity: 0.9;
+      pointer-events:none;
+    }
+    .gaia-card > *{ position:relative; z-index:1; }
+
+    .gaia-cardTop{
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      align-items:flex-start;
+    }
+
+    .gaia-term{
+      margin:0;
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 750;
+   
+    }
+
+    .gaia-meta{
+      display:none;
+    }
+
+    .gaia-level{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.18);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .gaia-dot{
+      width:9px; height:9px; border-radius:999px;
+      box-shadow: 0 0 0 4px rgba(0,0,0,0.18);
+    }
+    .d1{ background: var(--lvl1); }
+    .d2{ background: var(--lvl2); }
+    .d3{ background: var(--lvl3); }
+
+    .gaia-alias{
+      display:none;
+      font-size: 12px;
+      color: rgba(255,255,255,0.72);
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.18);
+      border-radius: 12px;
+      padding: 6px 10px;
+      text-align:start;
+    }
+
+    .gaia-def{
+      margin:0;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .gaia-note{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(96,165,250,0.20);
+      background: rgba(96,165,250,0.08);
+      color: rgba(255,255,255,0.86);
+      font-size: 12.8px;
+      line-height: 1.6;
+    }
+
+    .gaia-empty{
+      display:none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.75);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px){
+      .gaia-card{ grid-column: span 12; }
+      .gaia-search{ justify-content:center; }
+    }
+  </style>
+
+  <div class="gaia-wrap">
+    <div class="gaia-shell">
+      <div class="gaia-controls">
+        <div class="gaia-search">
+          <input id="gaiaSearch" type="search" placeholder="חיפוש מושג (למשל: RAG, Agent, Token)..." aria-label="חיפוש במילון" />
+          <span class="gaia-searchIcon" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <section class="gaia-section">
+        <div class="gaia-grid">
+          <article class="gaia-card" data-level="1" data-text="בינה מלאכותית ai artificial intelligence הבנת שפה זיהוי דפוסים חיזוי החלטות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">בינה מלאכותית - AI</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">Artificial Intelligence</div>
+              </div>
+            </div>
+            <p class="gaia-def">
+              בינה מלאכותית היא טכנולוגיה שמאפשרת למחשבים לבצע משימות הדורשות חשיבה אנושית, כמו הבנת שפה, זיהוי דפוסים וקבלת החלטות.
+             
+            </p>
+            <div class="gaia-note"> דוגמה: מערכת שמנתחת פניות לקוחות ומסווגת אותן אוטומטית, כלי שמזהה תקלות בקוד, או צ'אט פנימי בארגון שמספק תשובות על נהלים ומידע מקצועי.</div>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="אלגוריתם algorithm רצף הוראות חוקים פתרון בעיה החלטה">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">אלגוריתם - Algorithm</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">כללים לביצוע פעולה</div>
+              </div>
+            </div>
+            <p class="gaia-def">אלגוריתם הוא רצף הוראות מוגדר ומובנה שמחשב מבצע כדי לפתור בעיה, לעבד נתונים או לקבל החלטה בצורה שיטתית.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="דאטה data מידע איכות תוצאות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">דאטה - Data</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">מידע גולמי</div>
+              </div>
+            </div>
+            <p class="gaia-def">דאטה זה אוסף נתונים גולמיים - מספרים, טקסטים או תמונות שמערכות אוספות ושומרות.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="דאטה סט dataset אוסף נתונים אימון בדיקה הערכה">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">דאטה סט - Dataset</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">אוסף נתונים</div>
+              </div>
+            </div>
+            <p class="gaia-def">דאטה סט הוא אוסף מסודר של נתונים שמאורגנים במבנה קבוע, כך שניתן לנתח אותם או לאמן בעזרתם מודל בינה מלאכותית.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="למידת מכונה ml machine learning לומד מדוגמאות נתונים">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">למידת מכונה - ML</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">Machine Learning</div>
+              </div>
+            </div>
+            <p class="gaia-def">למידת מכונה היא תחום בבינה מלאכותית שבו מערכות לומדות לזהות דפוסים ולקבל החלטות על בסיס נתונים, בלי שתוכנתו במפורש לכל תרחיש.</p>
+          </article>
+
+      
+
+          <article class="gaia-card" data-level="1" data-text="רשת נוירונים neural network שכבות יחידות חישוב">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">רשת נוירונים - Neural Network</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">שכבות חישוב</div>
+              </div>
+            </div>
+            <p class="gaia-def">רשת נוירונים היא מודל חישובי בהשראת מבנה המוח האנושי, שמורכב משכבות של יחידות חישוב המחוברות ביניהן, ומאפשר למערכת ללמוד דפוסים ולקבל החלטות על בסיס נתונים.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="למידה עמוקה deep learning רשתות נוירונים מרובות שכבות דפוסים מורכבים">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">למידה עמוקה - Deep Learning</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">רשתות רב שכבתיות</div>
+              </div>
+            </div>
+            <p class="gaia-def">למידה עמוקה היא תחום בלמידת מכונה המבוסס על רשתות נוירונים מלאכותיות מרובות שכבות, שמאפשרות למערכת ללמוד דפוסים מורכבים מתוך כמויות גדולות של נתונים.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="מודל model אלגוריתם מאומן חיזוי סיווג יצירה החלטה">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">מודל - Model</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">אלגוריתם מאומן</div>
+              </div>
+            </div>
+            <p class="gaia-def">מודל הוא מערכת חישובית שאומנה על נתונים כדי לזהות דפוסים, לבצע חיזוי או להפיק תשובות בצורה אוטומטית.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="אימון מודל training לומד מנתונים שיפור ביצועים">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">אימון מודל - Training</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">למידה מנתונים</div>
+              </div>
+            </div>
+            <p class="gaia-def">אימון מודל הוא התהליך שבו מזינים למערכת נתונים כדי שתלמד לזהות דפוסים ולשפר את הביצועים שלה.</p>
+
+              <div class="gaia-note"> דוגמה: מזינים למודל אלפי פניות לקוחות מסווגות מראש, והוא לומד לזהות לבד לאיזה סוג שייכת כל פנייה חדשה.</div>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="inference הפקת תוצאה שימוש במודל מאומן">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Inference</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">הפקת תוצאה</div>
+              </div>
+            </div>
+            <p class="gaia-def">אינפרנס הוא השלב שבו מודל מאומן משתמש בידע שלמד כדי לנתח נתונים חדשים ולהפיק תחזית או תשובה.
+            </p>
+
+              <div class="gaia-note">   דוגמה: אחרי שמודל אומן על פניות לקוחות, הוא מקבל פנייה חדשה ומסווג אותה באופן אוטומטי.</div>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="קלט פלט input output מידע נכנס מידע יוצא">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">קלט ופלט - Input / Output</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">מה נכנס ומה יוצא</div>
+              </div>
+            </div>
+            <p class="gaia-def">קלט הוא המידע שמוזן למערכת לצורך עיבוד, ופלט הוא התוצאה שהמערכת מפיקה לאחר העיבוד.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="מודל שפה גדול llm large language model שפה טבעית">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">מודל שפה גדול - LLM</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">Large Language Model</div>
+              </div>
+            </div>
+            <p class="gaia-def">מודל שפה גדול הוא מודל בינה מלאכותית שאומן על כמויות עצומות של טקסט, ומסוגל להבין, לנתח ולייצר שפה אנושית ברמה מתקדמת.</p>
+
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="foundation model מודל בסיס התאמות ייעודיות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">מודל בסיס - Foundation Model</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">בסיס להתאמות</div>
+              </div>
+            </div>
+            <p class="gaia-def">מודל בסיס הוא מודל גדול שאומן על כמויות רחבות ומגוונות של נתונים, ומשמש כתשתית לפיתוח יישומי AI שונים באמצעות התאמה או אימון נוסף למשימות ספציפיות.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="generative ai ai גנרטיבי יצירת תוכן טקסט תמונה קוד וידאו קול">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">AI גנרטיבי - Generative AI</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">יצירת תוכן</div>
+              </div>
+            </div>
+            <p class="gaia-def">AI גנרטיבי הוא תחום בבינה מלאכותית שבו מודלים יוצרים תוכן חדש כמו טקסט, תמונות, קוד או וידאו על בסיס דפוסים שלמדו מנתונים קיימים.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="multimodal ai טקסט תמונה קול וידאו">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Multimodal AI</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">טקסט + תמונה + קול</div>
+              </div>
+            </div>
+            <p class="gaia-def">בינה מלאכותית רב ערוצית היא מערכת שמסוגלת לעבד ולשלב כמה סוגי מידע במקביל כמו טקסט, תמונה, קול או וידאו ולהפיק מהם תובנות או תגובות.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="chatbot מערכת שיחה תשובות שירות אוטומטי">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Chatbot</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">מערכת שיחה</div>
+              </div>
+            </div>
+            <p class="gaia-def">צ'אטבוט הוא מערכת מבוססת AI שמנהלת שיחה עם משתמשים באמצעות טקסט או קול, ומספקת מענה אוטומטי לשאלות או בקשות.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="prompt פרומפט הנחיה איכות פלט">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">פרומפט - Prompt</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">הנחיה למודל</div>
+              </div>
+            </div>
+            <p class="gaia-def">פרומפט הוא ההנחיה או הבקשה שהמשתמש מזין למערכת AI כדי להגדיר מה היא צריכה לבצע או לייצר.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="token טוקן יחידת טקסט עלות שימוש">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Token</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">יחידת טקסט</div>
+              </div>
+            </div>
+            <p class="gaia-def">טוקן הוא יחידת טקסט בסיסית שמודל שפה מעבד כמו מילה, חלק ממילה או סימן פיסוק ועל פיה הוא מחשב ומייצר את התשובה.
+
+              למודל קיימת מגבלה על מספר הטוקנים שהוא יכול לעבד בכל בקשה, וכאשר הטקסט ארוך מדי חלק מהמידע עלול להיחתך או שלא להיכלל בעיבוד.</p>
+          </article>
+
+          <article class="gaia-card" data-level="1" data-text="אוטומציה חכמה automation תהליכים עסקיים חיסכון בזמן">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">אוטומציה חכמה</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d1"></span>רמה 1</div>
+                <div class="gaia-alias">תהליכים עם AI</div>
+              </div>
+            </div>
+            <p class="gaia-def">אוטומציה חכמה היא שילוב של תהליכים אוטומטיים עם בינה מלאכותית, שמאפשר למערכות לא רק לבצע פעולות אלא גם לנתח מידע ולקבל החלטות.
+
+              דוגמה: מערכת שמקבלת פנייה מלקוח, מנתחת את התוכן, מסווגת את רמת הדחיפות ומעבירה אותה אוטומטית לצוות המתאים.</p>
+          </article>
+      
+      
+          <article class="gaia-card" data-level="2" data-text="prompt engineering תכנון ניסוח פרומפטים דיוק עקביות איכות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Prompt Engineering</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">שיפור הנחיות</div>
+              </div>
+            </div>
+            <p class="gaia-def">תכנון וניסוח שיטתי של פרומפטים כדי לשפר דיוק, עקביות ואיכות תוצאות.</p>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="context window כמות מידע עיבוד מסמכים ארוכים הקשר">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Context Window</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">כמות הקשר</div>
+              </div>
+            </div>
+            <p class="gaia-def">כמות הטקסט המרבית שמודל יכול "לזכור" ולעבד במסגרת שיחה או בקשה אחת, והיא משפיעה על עומק ההבנה ועל היכולת לנתח מסמכים ארוכים.</p>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="zero shot few shot ללא דוגמאות מעט דוגמאות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Zero Shot / Few Shot Learning</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">ללא דוגמאות / מעט דוגמאות</div>
+              </div>
+            </div>
+            <p class="gaia-def">יכולת של מודל לבצע משימה חדשה ללא דוגמאות קודמות או עם מספר קטן של דוגמאות בתוך הפרומפט.</p>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="api application programming interface ממשק תקשורת מערכות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">API - Application Programming Interface</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">ממשק למערכות</div>
+              </div>
+            </div>
+            <p class="gaia-def">API הוא ממשק שמאפשר למערכות ותוכנות לתקשר זו עם זו בצורה מובנית ולהעביר ביניהן נתונים או בקשות.
+         </p>
+
+              <div class="gaia-note"> דוגמה: אתר שמאפשר להתחבר באמצעות חשבון Google משתמש ב API של Google כדי לאמת את המשתמש ולהחזיר אישור כניסה.</div>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="rate limits מגבלות שימוש ספקי מודלים כמות בקשות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Rate Limits</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">מגבלות שימוש</div>
+              </div>
+            </div>
+            <p class="gaia-def">מגבלות שמגדירות כמה בקשות ניתן לשלוח למערכת בפרק זמן מסוים, כדי למנוע עומס ולשמור על יציבות השירות.</p>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="semantic search חיפוש סמנטי לפי משמעות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Semantic Search</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">חיפוש לפי משמעות</div>
+              </div>
+            </div>
+            <p class="gaia-def">חיפוש שמבין את המשמעות והכוונה מאחורי השאילתה, ולא רק מחפש התאמה מדויקת של מילים.</p>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="embeddings ייצוג מספרי הקשרים משמעות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Embeddings</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">ייצוג מספרי</div>
+              </div>
+            </div>
+            <p class="gaia-def">דרך להפוך טקסט או מידע למספרים, כך שמחשב יוכל להבין את המשמעות שלהם ולהשוות ביניהם.</p>
+
+              <div class="gaia-note">דוגמה: המילים "מנהל" ו"ראש צוות" יקבלו ייצוג מספרי דומה, כי המשמעות שלהן קרובה.</div>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="vector database מאגר וקטורי חיפוש סמנטי">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Vector Database</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">מאגר וקטורים</div>
+              </div>
+            </div>
+            <p class="gaia-def">מאגר מידע שמאחסן תוכן כייצוגים מתמטיים כדי לאפשר חיפוש סמנטי לפי משמעות וכך למצוא במהירות תוכן דומה גם אם המילים אינן זהות.</p>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="rag retrieval augmented generation שליפה מאגר ארגוני דיוק">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">RAG - Retrieval Augmented Generation</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">שליפה + יצירה</div>
+              </div>
+            </div>
+            <p class="gaia-def">ארכיטקטורה שבה המודל שולף מידע ממאגר ארגוני בזמן אמת ומשלב אותו בתשובה, במקום להסתמך רק על הידע שעליו אומן.
+
+             </p>
+              <div class="gaia-note"> דוגמה: צ'אט ארגוני שמחובר למסמכי נהלים, מצגות ומאגרי ידע של החברה - וכאשר עובד שואל שאלה, המערכת מאתרת את המידע הרלוונטי מתוך המסמכים ומנסחת תשובה מדויקת ומבוססת.</div>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="fine tuning אימון נוסף התאמה לצרכים ספציפיים">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Fine-Tuning</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">אימון נוסף</div>
+              </div>
+            </div>
+            <p class="gaia-def">תהליך שבו לוקחים מודל קיים ומאמנים אותו מחדש על נתונים ממוקדים, כדי להתאים אותו לתחום, לשפה או לצורך ספציפי.</p>
+          </article>
+
+
+          <article class="gaia-card" data-level="2" data-text="agent ai סוכן בינה מלאכותית תכנון החלטות כלים משימות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Agent AI - סוכן בינה מלאכותית</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">ביצוע משימות מרובות שלבים</div>
+              </div>
+            </div>
+            <p class="gaia-def">מערכת מבוססת מודל שפה שמסוגלת לתכנן, לקבל החלטות, להשתמש בכלים חיצוניים ולבצע משימות מרובות שלבים.</p>
+            <div class="gaia-note">דוגמה: איסוף מידע, יצירת מסמך, פתיחת קריאה במערכת, עדכון CRM.</div>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="agentic workflow תהליך עבודה תכנון חיפוש הפעלה api עיבוד">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Agentic Workflow</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">תהליך מרובה שלבים</div>
+              </div>
+            </div>
+            <p class="gaia-def">תהליך עבודה שבו סוכן בינה מלאכותית מנהל רצף פעולות באופן אוטונומי - מתכנן משימות, מבצע אותן בשלבים ומשתמש בתוצאות ביניים כדי להתקדם לעבר המטרה שהוגדרה.</p>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="tool use שימוש בכלים מסדי נתונים חישובים מערכות ארגוניות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Tool Use</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">שימוש בכלים חיצוניים</div>
+              </div>
+            </div>
+            <p class="gaia-def"> היא היכולת של מודל או סוכן AI להשתמש בכלים חיצוניים כדי לבצע משימה בצורה מדויקת ויעילה יותר.</p>
+            <div class="gaia-note">דוגמה: סוכן שמקבל בקשה לנתח נתוני מכירות, ניגש למערכת הדוחות הארגונית, מושך את הנתונים הרלוונטיים ומפיק מהם סיכום או תובנות.</div>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="memory in agents זיכרון קצר טווח ארוך טווח הקשר">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Memory in Agents</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">ניהול הקשר לאורך זמן</div>
+              </div>
+            </div>
+            <p class="gaia-def">יכולת של סוכן AI לשמור מידע מהעבר - כמו העדפות משתמש, החלטות קודמות או תוצאות ביניים - ולהשתמש בו בהמשך כדי לפעול בצורה עקבית ומדויקת יותר.</p>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="human in the loop אישור אנושי בקרה תיקוף">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Human in the Loop</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">בקרה ואישור</div>
+              </div>
+            </div>
+            <p class="gaia-def">גישה שבה אדם מעורב בתהליך העבודה של מערכת AI - לצורך בקרה, אישור, תיקון או קבלת החלטה סופית - כדי לשפר דיוק, אמינות ואחריות.</p>
+            <div class="gaia-note">דוגמה: מערכת שמסננת קורות חיים באופן אוטומטי, אך ההחלטה הסופית על זימון מועמד לראיון מתקבלת על ידי מנהל הגיוס.</div>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="hallucination מידע לא מבוסס נשמע אמין">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Hallucination</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">מידע לא מבוסס</div>
+              </div>
+            </div>
+            <p class="gaia-def">מצב שבו מודל AI מייצר מידע שנשמע אמין ומשכנע, אך בפועל הוא שגוי, לא מדויק או שאינו מבוסס על מקור אמיתי.</p>
+          </article>
+
+          <article class="gaia-card" data-level="2" data-text="bias הטיה נתונים לא מאוזנים אימון לא מייצג">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Bias</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d2"></span>רמה 2</div>
+                <div class="gaia-alias">הטיה</div>
+              </div>
+            </div>
+            <p class="gaia-def">הטיה היא מצב שבו מודל AI מפיק תוצאות שאינן ניטרליות, אלא מושפעות מדפוסים לא מאוזנים בנתוני האימון, מה שעלול להוביל להעדפה או אפליה בלתי מכוונת.</p>
+          </article>
+    
+
+          <article class="gaia-card" data-level="3" data-text="llmops ניהול ניטור בדיקות אבטחה פריסה מודלי שפה">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">LLMOps</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">תפעול מודלי שפה</div>
+              </div>
+            </div>
+            <p class="gaia-def">הוא תחום שמתמקד בניהול, תפעול ובקרה של מודלי שפה גדולים בסביבת ייצור - כולל ניטור ביצועים, ניהול גרסאות, אבטחת מידע ושיפור מתמיד.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="mlops מחזור חיים מודלים פיתוח בדיקות ניטור עדכונים">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">MLOps</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">תפעול ML</div>
+              </div>
+            </div>
+            <p class="gaia-def">הוא תחום שמתמקד בניהול, פריסה ותחזוקה של מודלי למידת מכונה בסביבת ייצור - כולל אוטומציה של תהליכי אימון, ניטור ביצועים, ניהול גרסאות ושיפור מתמשך.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="orchestration תיאום סוכנים כלים מודלים משימה מורכבת">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Orchestration</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">תיאום בין רכיבים</div>
+              </div>
+            </div>
+            <p class="gaia-def">היא תיאום וניהול של כמה רכיבים, מודלים או סוכנים בתהליך אחד מסודר, כך שכל חלק מבצע את תפקידו בזמן הנכון ובהתאם לזרימת העבודה הכוללת.</p>
+            <div class="gaia-note">דוגמה: מערכת שמקבלת מסמך ארוך, סוכן אחד מנתח ומסכם אותו, סוכן נוסף מחלץ נקודות מרכזיות, ומודל שפה יוצר מהן שקפים למצגת - הכל בתהליך אוטומטי ומתואם.</div>
+          </article>
+          </article>
+
+        
+
+          <article class="gaia-card" data-level="3" data-text="attention mechanism מנגנון קשב מיקוד רלוונטיות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Attention Mechanism</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">מיקוד רלוונטיות</div>
+              </div>
+            </div>
+            <p class="gaia-def">הוא מנגנון במודלי AI שמאפשר להם להתמקד בחלקים החשובים ביותר מתוך המידע הנתון, כדי להבין הקשר ולייצר תוצאה מדויקת יותר.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="reinforcement learning למידה באמצעות תגמול">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Reinforcement Learning</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">למידה באמצעות תגמול</div>
+              </div>
+            </div>
+            <p class="gaia-def">שיטת למידה שבה מודל לומד באמצעות ניסוי וטעייה, ומקבל חיזוקים חיוביים או שליליים בהתאם לתוצאה של פעולותיו, כדי לשפר את הביצועים לאורך זמן.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="model drift ירידה בביצועים שינוי דפוסי נתונים">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Model Drift</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">שינוי לאורך זמן</div>
+              </div>
+            </div>
+            <p class="gaia-def">הוא מצב שבו ביצועי המודל יורדים עם הזמן, בגלל שינויים בנתונים או בסביבה, כך שהדפוסים שעליהם אומן כבר אינם משקפים את המציאות הנוכחית.</p>
+          </article>
+
+      
+
+          <article class="gaia-card" data-level="3" data-text="evaluation framework מדידת ביצועים מודלים agents">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Evaluation Framework</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">מדידת איכות</div>
+              </div>
+            </div>
+            <p class="gaia-def">היא מסגרת שיטתית להערכת ביצועים של מודל AI, הכוללת קריטריונים, מדדים ותהליכי בדיקה שמאפשרים למדוד איכות, דיוק והתאמה ליעדים העסקיים.</p>
+            <div class="gaia-note">דוגמה: בצ'אט ארגוני מגדירים מדדים כמו דיוק התשובה, זמן תגובה ושביעות רצון משתמשים, ובודקים באופן קבוע האם המערכת עומדת ביעדים שהוגדרו.</div>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="guardrails מנגנוני הגנה בקרה תוכן שגוי רגיש">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Guardrails</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">מנגנוני הגנה</div>
+              </div>
+            </div>
+            <p class="gaia-def">הם מנגנוני בקרה והגנה שמגבילים את פעולת מערכת ה AI, כדי למנוע טעויות, תוכן לא ראוי או חריגה מהמדיניות שהוגדרה.</p>
+            <div class="gaia-note">דוגמה: מערכת שמונעת מהמודל לחשוף מידע רגיש או לענות על שאלות שאינן בתחום המותר.</div>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="explainability הסבר החלטות מודל">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Explainability</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">הסבר החלטות</div>
+              </div>
+            </div>
+            <p class="gaia-def">היא היכולת להבין ולהסביר כיצד מודל AI הגיע לתוצאה או החלטה מסוימת, כדי להגביר שקיפות, אמון ובקרה.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="ai governance מדיניות נהלים בקרות שימוש אחראי אתי">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">AI Governance</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">מדיניות ובקרות</div>
+              </div>
+            </div>
+            <p class="gaia-def">מדיניות, נהלים ובקרות לשימוש אחראי, אתי ומבוקר ב-AI בארגון.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="ai risk management ניהול סיכונים איכות אתיקה פרטיות תפעול">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">AI Risk Management</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">ניהול סיכונים</div>
+              </div>
+            </div>
+            <p class="gaia-def">זיהוי, הערכה וניהול סיכונים הקשורים בשימוש במודלי AI, כולל סיכוני איכות, אתיקה, פרטיות ותפעול.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="data privacy פרטיות מידע רגולציה מדיניות ארגונית">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Data Privacy</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">שמירת פרטיות</div>
+              </div>
+            </div>
+            <p class="gaia-def">שמירה על פרטיות מידע בהתאם לרגולציה ולמדיניות ארגונית, כולל מניעת חשיפה של מידע רגיש.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="scalability יכולת גדילה עומס משתמשים בקשות">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Scalability</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">יכולת גדילה</div>
+              </div>
+            </div>
+            <p class="gaia-def">יכולת המערכת להתמודד עם גידול במספר משתמשים, בקשות או נפחי מידע בלי ירידה משמעותית באיכות השירות.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="latency זמן תגובה ביצועים חוויית משתמש">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Latency</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">זמן תגובה</div>
+              </div>
+            </div>
+            <p class="gaia-def">משך הזמן שלוקח למערכת להחזיר תשובה. חשוב במיוחד בחוויית משתמש ובמערכות בזמן אמת.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="cost optimization אופטימיזציית עלויות מודלים משאבים">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Cost Optimization</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">אופטימיזציית עלויות</div>
+              </div>
+            </div>
+            <p class="gaia-def">ניהול חכם של משאבי מודלים כדי לאזן בין ביצועים לעלות, למשל שימוש במודל קטן יותר למשימות פשוטות.</p>
+          </article>
+
+          <article class="gaia-card" data-level="3" data-text="synthetic data נתונים מלאכותיים אימון בדיקות השלמת פערים">
+            <div class="gaia-cardTop">
+              <h3 class="gaia-term">Synthetic Data</h3>
+              <div class="gaia-meta">
+                <div class="gaia-level"><span class="gaia-dot d3"></span>רמה 3</div>
+                <div class="gaia-alias">נתונים מלאכותיים</div>
+              </div>
+            </div>
+            <p class="gaia-def">נתונים מלאכותיים שנוצרים באמצעות מודלים לצורך אימון, בדיקות או השלמת פערים בדאטה.</p>
+          </article>
+        </div>
+
+        <div class="gaia-empty" id="gaiaEmpty">לא נמצאו תוצאות לחיפוש או לסינון שבחרת.</div>
+        </div>
+      </section>
+
+    
+  
+  </div>
+
+  <script>
+    (function(){
+      var root = document.getElementById('aiGlossary');
+      if(!root) return;
+
+      var search = root.querySelector('#gaiaSearch');
+      var cards = Array.prototype.slice.call(root.querySelectorAll('.gaia-card'));
+      var empty = root.querySelector('#gaiaEmpty');
+
+      var state = { q: '' };
+
+      function norm(s){
+        return (s || '').toString().toLowerCase().replace(/\s+/g,' ').trim();
+      }
+
+      function apply(){
+        var q = norm(state.q);
+        var visible = 0;
+
+        cards.forEach(function(card){
+          var hay = norm((card.getAttribute('data-text') || '') + ' ' + card.innerText);
+
+          var okQuery = (!q) || (hay.indexOf(q) !== -1);
+
+          var show = okQuery;
+          card.style.display = show ? '' : 'none';
+          if(show) visible++;
+        });
+
+        if(empty) empty.style.display = (visible === 0) ? 'block' : 'none';
+      }
+
+      if(search){
+        search.addEventListener('input', function(){
+          state.q = search.value;
+          apply();
+        });
+      }
+
+      apply();
+    })();
+  </script>
+</div>
